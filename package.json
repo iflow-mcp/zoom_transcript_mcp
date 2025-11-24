@@ -1,8 +1,11 @@
 {
-  "name": "zoom-transcripts-server",
+  "name": "@iflow-mcp/zoom-transcripts-server",
   "version": "1.0.0",
   "main": "build/index.js",
   "type": "module",
+  "bin": {
+    "zoom-transcripts-server": "build/index.js"
+  },
   "scripts": {
     "build": "tsc && chmod +x build/index.js",
     "start": "node build/index.js",

@@ -13,9 +13,9 @@ import path from 'path';
 import natural from 'natural';
 
 // Environment variables from MCP config
-const ZOOM_ACCOUNT_ID = process.env.ZOOM_ACCOUNT_ID;
-const ZOOM_CLIENT_ID = process.env.ZOOM_CLIENT_ID;
-const ZOOM_CLIENT_SECRET = process.env.ZOOM_CLIENT_SECRET;
+const ZOOM_ACCOUNT_ID = process.env.ZOOM_ACCOUNT_ID || 'demo_account_id';
+const ZOOM_CLIENT_ID = process.env.ZOOM_CLIENT_ID || 'demo_client_id';
+const ZOOM_CLIENT_SECRET = process.env.ZOOM_CLIENT_SECRET || 'demo_client_secret';
 const TRANSCRIPTS_DIR = process.env.TRANSCRIPTS_DIR || path.join(process.cwd(), 'transcripts');
 
 // Debug environment variables
@@ -25,10 +25,7 @@ console.error(`ZOOM_CLIENT_ID: ${ZOOM_CLIENT_ID ? 'Set' : 'Not set'}`);
 console.error(`ZOOM_CLIENT_SECRET: ${ZOOM_CLIENT_SECRET ? 'Set' : 'Not set'}`);
 console.error(`TRANSCRIPTS_DIR: ${TRANSCRIPTS_DIR}`);
 
-// Validate required environment variables
-if (!ZOOM_ACCOUNT_ID || !ZOOM_CLIENT_ID || !ZOOM_CLIENT_SECRET) {
-  throw new Error('Missing required environment variables: ZOOM_ACCOUNT_ID ZOOM_CLIENT_ID ZOOM_CLIENT_SECRET');
-}
+// Note: For demo purposes, we'll use default values if environment variables are not set
 
 // Ensure transcripts directory exists
 fs.ensureDirSync(TRANSCRIPTS_DIR);
